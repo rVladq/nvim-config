@@ -42,6 +42,14 @@ vim.lsp.config("csharp_ls", {
 	on_init = function() end,
 })
 
-vim.lsp.enable(servers)
 -- Enable language servers
 vim.lsp.enable(servers)
+
+-- if lsp == "arduino_language_server" then
+-- 	capabilities.textDocument = capabilities.textDocument or {}
+-- 	capabilities.workspace = capabilities.workspace or {}
+--
+-- 	-- Prevent Arduino LS from crashing when clangd requests a semantic-token refresh.
+-- 	capabilities.textDocument.semanticTokens = vim.NIL
+-- 	capabilities.workspace.semanticTokens = vim.NIL
+-- end
