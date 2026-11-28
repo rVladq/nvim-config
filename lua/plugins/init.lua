@@ -14,19 +14,26 @@ return {
 	},
 
 	{
-		"nvim-treesitter/nvim-treesitter",
-		opts = {
-			ensure_installed = {
-				"vim",
-				"lua",
-				"vimdoc",
-				"html",
-				"css",
-				"c_sharp",
-				"javascript",
-				"typescript",
-				"tsx",
-				"c",
+		{
+			"nvim-treesitter/nvim-treesitter",
+			branch = "master",
+			build = ":TSUpdate",
+			opts = {
+				ensure_installed = {
+					"vim",
+					"lua",
+					"vimdoc",
+					"html",
+					"css",
+					"c_sharp",
+					"javascript",
+					"typescript",
+					"tsx",
+					"c",
+				},
+				highlight = {
+					enable = true,
+				},
 			},
 		},
 	},
@@ -149,9 +156,11 @@ return {
 							return vim.fn.input("Path to dll: ", vim.fn.getcwd() .. "/bin/Debug/net8.0/", "file")
 						end,
 						env = function()
-              local launch_profile = require("get-launch-profile").select_launch_profile(vim.fn.getcwd())
-              if launch_profile == nil then return nil end
-              return launch_profile.environmentVariables or nil
+							local launch_profile = require("get-launch-profile").select_launch_profile(vim.fn.getcwd())
+							if launch_profile == nil then
+								return nil
+							end
+							return launch_profile.environmentVariables or nil
 						end,
 					},
 				}
