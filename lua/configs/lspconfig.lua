@@ -38,5 +38,10 @@ vim.keymap.set("n", "<leader>R", vim.lsp.buf.rename, {
 -- Rounded floating window borders
 vim.opt.winborder = "rounded"
 
+vim.lsp.config("csharp_ls", {
+	on_init = function() end,
+})
+
+vim.lsp.enable(servers)
 -- Enable language servers
 vim.lsp.enable(servers)
